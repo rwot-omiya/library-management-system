@@ -4,6 +4,8 @@ import * as bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 
 async function main() {
+  await prisma.booking.deleteMany();
+  await prisma.borrowRequest.deleteMany();
   await prisma.book.deleteMany();
   await prisma.genre.deleteMany();
   await prisma.user.deleteMany();
@@ -46,7 +48,15 @@ async function main() {
     ],
   });
 
-  console.log('Seed complete: 4 genres, 16 books, and 2 users inserted.');
+  await prisma.space.createMany({
+    data: [
+      { name: 'Quiet reading room', description: 'A calm room for focused individual reading.', capacity: 1 },
+      { name: 'Window table', description: 'A bright table by the east windows.', capacity: 2 },
+      { name: 'Study suite', description: 'A collaborative room for group work.', capacity: 4 },
+    ],
+  });
+
+  console.log('Seed complete: 4 genres, 16 books, 2 users, and 3 spaces inserted.');
 }
 
 main()
