@@ -1,27 +1,32 @@
-import { Link, Route, Routes } from 'react-router-dom';
-import HomePage from './pages/HomePage';
+import { Route, Routes } from 'react-router-dom';
 import BookDetail from './pages/BookDetail';
+import HomePage from './pages/HomePage';
+import LoginPage from './pages/LoginPage';
+import ReadingListPage from './pages/ReadingListPage';
+import RegisterPage from './pages/RegisterPage';
+import SpaceBookingPage from './pages/SpaceBookingPage';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import { ReadingListProvider } from './context/ReadingListContext';
 
 function App() {
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <div className="header-inner">
-          <Link className="brand" to="/" aria-label="Library catalog home">
-            <span className="brand-mark">L</span>
-            <span>Northstar Library</span>
-          </Link>
-          <span className="header-note">A calmer way to find your next read</span>
-        </div>
-      </header>
-      <main className="page-container">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/books/:id" element={<BookDetail />} />
-        </Routes>
-      </main>
-      <footer className="site-footer">Browse thoughtfully · Read widely · Return often</footer>
-    </div>
+    <ReadingListProvider>
+      <div className="app-shell">
+        <Navbar />
+        <main className="page-container">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/books/:id" element={<BookDetail />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/reading-list" element={<ReadingListPage />} />
+            <Route path="/book-space" element={<ProtectedRoute><SpaceBookingPage /></ProtectedRoute>} />
+          </Routes>
+        </main>
+        <footer className="site-footer">Browse thoughtfully · Read widely · Return often</footer>
+      </div>
+    </ReadingListProvider>
   );
 }
 

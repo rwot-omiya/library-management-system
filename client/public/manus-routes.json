@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Library Catalog"},{"path":"/books/:id","title":"Book Details"}]}
+{"routes":[{"path":"/","title":"Library Catalog"},{"path":"/books/:id","title":"Book Details"},{"path":"/login","title":"Log In"},{"path":"/register","title":"Create Account"},{"path":"/reading-list","title":"Reading List"},{"path":"/book-space","title":"Book a Space"}]}
